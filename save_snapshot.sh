@@ -8,7 +8,8 @@ cd "$repo_dir"
 timestamp="$(date +"%Y-%m-%d %H:%M")"
 message="${1:-Snapshot ${timestamp}}"
 
-git add -A
+# Keep the unrelated root-level video out of continuity snapshots.
+git add -A -- . ':(exclude)The_End_of_Correctness.mp4'
 
 if git diff --cached --quiet; then
   echo "No changes to snapshot."
