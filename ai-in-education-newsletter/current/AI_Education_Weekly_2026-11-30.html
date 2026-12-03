@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI in Education — Weekly Briefing · Nov 24–30, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:         #132032;
+  --paper:       #f5f2eb;
+  --paper-warm:  #ede9df;
+  --accent:      #CE1126;
+  --accent-soft: #fde8e2;
+  --gold:        #c9a84c;
+  --mid:         #6b6760;
+  --rule:        #d4cfc5;
+  --card-bg:     #ffffff;
+  --highlight:   #fff3cd;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); min-height: 100vh; overflow-x: hidden; }
+
+/* Masthead */
+.masthead { background: var(--ink); color: var(--paper); position: relative; overflow: hidden; }
+.masthead::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(255,255,255,0.03) 79px, rgba(255,255,255,0.03) 80px); pointer-events: none; }
+.masthead-inner { max-width: 1100px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 1; }
+.masthead-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0 14px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+.meta-strip { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: rgba(245,242,235,0.5); letter-spacing: 0.12em; text-transform: uppercase; }
+.edition-badge { background: var(--accent); color: white; font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 12px; border-radius: 2px; white-space: nowrap; }
+.masthead-title-block { padding: 40px 0 36px; }
+.masthead-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+.masthead-eyebrow::after { content: ''; flex: 1; height: 1px; background: rgba(201,168,76,0.3); }
+h1.masthead-headline { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 900; line-height: 0.95; color: var(--paper); letter-spacing: -0.02em; margin-bottom: 24px; }
+h1.masthead-headline em { font-style: italic; color: var(--accent); }
+.masthead-deck { font-size: 1.05rem; color: rgba(245,242,235,0.65); font-weight: 300; max-width: 560px; line-height: 1.65; border-left: 2px solid var(--accent); padding-left: 16px; }
+
+/* Stat bar */
+.stat-bar { background: var(--accent); }
+.stat-bar-inner { max-width: 1100px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: repeat(4, 1fr); }
+.stat-item { padding: 20px 24px; border-right: 1px solid rgba(255,255,255,0.2); animation: slideIn 0.6s ease both; }
+.stat-item:nth-child(2) { animation-delay: 0.1s; } .stat-item:nth-child(3) { animation-delay: 0.2s; } .stat-item:nth-child(4) { animation-delay: 0.3s; }
+.stat-item:last-child { border-right: none; }
+.stat-number { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: white; line-height: 1; }
+.stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; margin-top: 4px; }
+
+/* Nav */
+.nav-bar { background: var(--ink); position: sticky; top: 0; z-index: 100; border-bottom: 3px solid var(--accent); }
+.nav-bar-inner { max-width: 1100px; margin: 0 auto; padding: 0 40px; display: flex; overflow-x: auto; scrollbar-width: none; }
+.nav-bar-inner::-webkit-scrollbar { display: none; }
+.tab-btn { background: transparent; border: none; padding: 16px 28px; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600; color: rgba(245,242,235,0.5); cursor: pointer; text-transform: uppercase; letter-spacing: 0.1em; transition: all 0.25s ease; white-space: nowrap; position: relative; }
+.tab-btn::after { content: ''; position: absolute; bottom: -3px; left: 0; right: 0; height: 3px; background: var(--accent); transform: scaleX(0); transition: transform 0.25s ease; }
+.tab-btn.active { color: white; }
+.tab-btn.active::after { transform: scaleX(1); }
+.tab-btn:hover { color: rgba(245,242,235,0.9); background: rgba(255,255,255,0.05); }
+
+/* Panels */
+.content-wrap { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+.tab-panel { display: none; padding: 50px 0; animation: panelFade 0.4s ease both; }
+.tab-panel.active { display: block; }
+.section-label { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.2em; display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+.section-heading { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--ink); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 8px; }
+.section-sub { font-size: 1rem; color: var(--mid); font-weight: 300; margin-bottom: 40px; }
+
+/* Summary cards */
+.summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.summary-card { background: var(--card-bg); border: 1px solid var(--rule); border-radius: 4px; padding: 28px; position: relative; overflow: hidden; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.summary-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+.summary-card:first-child { grid-column: span 2; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.summary-card:first-child .card-tag { color: var(--gold); }
+.summary-card:first-child .card-text { color: rgba(245,242,235,0.85); }
+.summary-card:first-child .story-link { color: var(--gold); border-bottom-color: var(--gold); }
+.summary-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--accent); }
+.card-tag { font-family: 'DM Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 10px; }
+.card-number { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 6px; }
+.card-text { font-size: 1.05rem; color: var(--ink); line-height: 1.6; margin-bottom: 16px; }
+
+/* Feature stories */
+.story-feature { display: grid; grid-template-columns: 1fr 340px; margin-bottom: 32px; background: var(--card-bg); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; transition: box-shadow 0.2s ease; }
+.story-feature:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
+.story-feature-body { padding: 36px; min-width: 0; }
+.story-feature-aside { background: var(--paper-warm); padding: 36px; border-left: 1px solid var(--rule); display: flex; flex-direction: column; justify-content: center; }
+.story-tag { font-family: 'DM Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent); margin-bottom: 14px; }
+.story-headline { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; line-height: 1.2; color: var(--ink); margin-bottom: 16px; letter-spacing: -0.01em; }
+.story-body { font-size: 0.95rem; line-height: 1.72; color: #444; margin-bottom: 16px; }
+.story-body strong { color: var(--ink); }
+.story-details { margin: 0 0 16px 18px; }
+.story-details li { font-size: 0.93rem; line-height: 1.65; color: #444; margin-bottom: 8px; }
+.story-body a, .story-details a, .research-item-body a, .timeline-text a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 2px; }
+.worth-noting { background: var(--highlight); border-left: 3px solid var(--gold); padding: 14px 16px; font-size: 0.9rem; line-height: 1.65; color: #444; margin-bottom: 18px; }
+.worth-noting strong { color: var(--ink); }
+.update-flag { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.12em; background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 2px; margin-bottom: 8px; }
+.image-caption { font-size: 0.75rem; margin-bottom: 18px; }
+.story-link { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--accent); text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1px solid var(--accent); padding-bottom: 2px; transition: opacity 0.2s; }
+.story-link:hover { opacity: 0.65; }
+.aside-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--mid); margin-bottom: 10px; }
+.aside-text { font-size: 0.95rem; line-height: 1.65; color: var(--ink); }
+
+/* Research */
+.research-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.research-col-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--ink); margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+.research-col-title.spaced { margin-top: 36px; }
+.research-item { padding: 22px 0; border-bottom: 1px solid var(--rule); }
+.research-item:last-child { border-bottom: none; }
+.research-item-label { font-family: 'DM Mono', monospace; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold); margin-bottom: 8px; }
+.research-item-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--ink); line-height: 1.3; margin-bottom: 8px; }
+.research-item-body { font-size: 0.9rem; line-height: 1.65; color: #555; margin-bottom: 10px; }
+.research-item-body strong { color: var(--ink); }
+
+/* Hits + radar */
+.radar-layout { display: grid; grid-template-columns: 1fr 360px; gap: 40px; }
+.hits-list { list-style: none; padding: 0; }
+.hit-item { display: flex; margin-bottom: 16px; background: var(--card-bg); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; transition: transform 0.2s ease; }
+.hit-item:hover { transform: translateX(4px); }
+.hit-number { background: var(--ink); color: var(--paper); font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; width: 52px; min-width: 52px; display: flex; align-items: center; justify-content: center; }
+.hit-body { padding: 16px 20px; }
+.hit-body a { font-size: 0.95rem; color: var(--ink); text-decoration: none; font-weight: 600; line-height: 1.4; display: block; margin-bottom: 4px; }
+.hit-body a:hover { color: var(--accent); }
+.hit-desc { font-size: 0.88rem; color: #555; line-height: 1.55; margin-bottom: 6px; }
+.hit-tag { font-family: 'DM Mono', monospace; font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mid); }
+.radar-sidebar { display: flex; flex-direction: column; gap: 24px; }
+.radar-card { background: var(--ink); color: var(--paper); border-radius: 4px; padding: 28px; }
+.radar-card-title { font-family: 'DM Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--gold); margin-bottom: 20px; }
+.timeline-item { display: flex; gap: 16px; margin-bottom: 18px; align-items: flex-start; }
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-dot { width: 10px; min-width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-top: 5px; }
+.timeline-date { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--gold); margin-bottom: 4px; }
+.timeline-text { font-size: 0.88rem; color: rgba(245,242,235,0.8); line-height: 1.5; }
+.timeline-text a { color: var(--paper); }
+.try-card { background: var(--accent); border-radius: 4px; padding: 28px; }
+.try-card-title { font-family: 'DM Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.18em; color: rgba(255,255,255,0.75); margin-bottom: 14px; }
+.try-card ol { margin-left: 18px; }
+.try-card li { font-size: 0.92rem; color: white; line-height: 1.6; margin-bottom: 10px; }
+.try-card li:last-child { margin-bottom: 0; }
+
+.site-footer { background: var(--ink); color: rgba(245,242,235,0.45); padding: 28px 40px; text-align: center; font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.8; }
+
+@keyframes panelFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 820px) {
+  .masthead-inner, .stat-bar-inner, .nav-bar-inner, .content-wrap { padding-left: 20px; padding-right: 20px; }
+  .masthead-top { flex-wrap: wrap; }
+  .stat-bar-inner { grid-template-columns: repeat(2,1fr); }
+  .stat-item:nth-child(2) { border-right: none; }
+  .tab-btn { padding: 14px 16px; }
+  .section-heading { font-size: 1.9rem; }
+  .summary-grid { grid-template-columns: 1fr; }
+  .summary-card:first-child { grid-column: span 1; }
+  .card-number { font-size: 3rem; }
+  .story-feature { grid-template-columns: 1fr; }
+  .story-feature-body, .story-feature-aside { padding: 24px; }
+  .story-feature-aside { border-left: none; border-top: 1px solid var(--rule); }
+  .research-layout, .radar-layout { grid-template-columns: 1fr; }
+  .site-footer { padding: 24px 20px; }
+}
+.issue-video-section { background: var(--paper-warm); border-bottom: 1px solid var(--rule); }
+.issue-video-inner { max-width: 1100px; margin: 0 auto; padding: 44px 40px 48px; }
+.issue-video-label { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 14px; }
+.issue-video-title { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 3vw, 2.35rem); line-height: 1.12; margin-bottom: 10px; color: var(--ink); }
+.issue-video-copy { max-width: 720px; color: var(--mid); font-size: 1rem; margin-bottom: 24px; }
+.issue-video-frame { background: var(--ink); border-radius: 4px; overflow: hidden; box-shadow: 0 16px 40px rgba(19,32,50,0.16); }
+.issue-video-frame video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); }
+
+/* Shared newsletter shell and responsive layout. */
+a { color: inherit; }
+.masthead-top { flex-wrap: wrap; }
+.masthead-deck { max-width: 580px; }
+.edition-badge { text-decoration: none; }
+.story-feature { grid-template-columns: minmax(0, 1fr) 380px; }
+.content-wrap { overflow-wrap: anywhere; }
+.summary-grid > *, .story-feature > *, .research-layout > *, .radar-layout > *, .hit-body { min-width: 0; }
+@media (max-width: 820px) {
+  .issue-video-inner { padding-left: 20px; padding-right: 20px; }
+  .story-feature { grid-template-columns: minmax(0, 1fr); }
+  .card-number { font-size: clamp(2.5rem, 15vw, 4rem); }
+}
+
+@media (max-width: 400px) {
+  .stat-bar-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-item { min-width: 0; padding: 20px 12px; overflow-wrap: anywhere; }
+  .stat-number { font-size: clamp(1.2rem, 6vw, 1.5rem); }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-top">
+      <span class="meta-strip">For University Faculty &amp; Staff · ~10 min read · Week of Nov 24–30, 2026 (ET)</span>
+      <a class="edition-badge" href="../">Newsletter Home</a>
+    </div>
+    <div class="masthead-title-block">
+      <div class="masthead-eyebrow">Intelligence Briefing · Issue 29</div>
+      <h1 class="masthead-headline">AI in<br><em>Education</em></h1>
+      <p class="masthead-deck">An AI-assisted hack takes down a key financial-aid form before early-decision deadlines, AI unmasks anonymous peer reviewers, California’s community colleges plan their own AI, and three countries redraw the rules for AI in schools.</p>
+    </div>
+  </div>
+</header>
+
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item"><div class="stat-number">400,000+</div><div class="stat-label">Students a year who use the CSS Profile, now offline</div></div>
+    <div class="stat-item"><div class="stat-number">55%</div><div class="stat-label">Anonymous ICML reviews a frontier model attributed correctly</div></div>
+    <div class="stat-item"><div class="stat-number">$21M</div><div class="stat-label">California community colleges’ request for in-house AI</div></div>
+    <div class="stat-item"><div class="stat-number">23% vs 54%</div><div class="stat-label">Students who admit AI essay drafting vs. say peers do it</div></div>
+  </div>
+</div>
+
+<section class="issue-video-section" aria-labelledby="issue-video-title">
+  <div class="issue-video-inner">
+    <div class="issue-video-label">Issue briefing video</div>
+    <h2 id="issue-video-title" class="issue-video-title">Watch the Issue 29 briefing.</h2>
+    <p class="issue-video-copy">A short video companion to this AI in Education issue, placed here before the section navigation so readers can watch before diving into the full briefing.</p>
+    <div class="issue-video-frame">
+      <video controls preload="metadata">
+        <source src="https://raw.githubusercontent.com/gsidaard-byte/sidresearchwebsite/gh-pages/ai-in-education-newsletter/current/AI_Education_Weekly_2026-11-30.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+</section>
+
+<nav class="nav-bar">
+  <div class="nav-bar-inner">
+    <button class="tab-btn active" onclick="openTab(event,'summary')">⏱ 30 Seconds</button>
+    <button class="tab-btn" onclick="openTab(event,'main')">📰 Main Stories</button>
+    <button class="tab-btn" onclick="openTab(event,'research')">🔬 Research &amp; Practice</button>
+    <button class="tab-btn" onclick="openTab(event,'radar')">⚡ Quick Hits &amp; Radar</button>
+  </div>
+</nav>
+
+<main class="content-wrap">
+
+  <!-- 30 SECONDS -->
+  <div id="summary" class="tab-panel active">
+    <div class="section-label">This week in 30 seconds</div>
+    <h2 class="section-heading">Four stories,<br>one coffee</h2>
+    <p class="section-sub">The week’s biggest developments for anyone teaching or working in a university.</p>
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="card-tag">🎓 Higher Ed · Admissions &amp; aid</div>
+        <div class="card-number">Dec 1</div>
+        <p class="card-text"><strong>An AI-assisted hack</strong> knocked the College Board’s CSS Profile offline days before December 1 early-decision aid deadlines, with no restore date.</p>
+        <a class="story-link" href="https://www.insidehighered.com/news/quick-takes/2026/11/30/college-board-investigates-ai-hack" target="_blank">Source →</a>
+      </div>
+      <div class="summary-card">
+        <div class="card-tag">🎓 Higher Ed · 📊 Research</div>
+        <div class="card-number">55%</div>
+        <p class="card-text"><strong>A new preprint</strong> finds a frontier model can name the author of 55% of never-published anonymous peer reviews from the text alone.</p>
+        <a class="story-link" href="https://arxiv.org/abs/2611.26216" target="_blank">Source →</a>
+      </div>
+      <div class="summary-card">
+        <div class="card-tag">🎓 Higher Ed · 🛠️ Tools</div>
+        <div class="card-number">$21M</div>
+        <p class="card-text"><strong>California’s community colleges</strong> ask the state for $21 million to build their own AI instead of renting it.</p>
+        <a class="story-link" href="https://calmatters.org/education/higher-education/2026/11/california-colleges-ai/" target="_blank">Source →</a>
+      </div>
+      <div class="summary-card">
+        <div class="card-tag">🌍 Global · ⚖️ Policy</div>
+        <div class="card-number">3</div>
+        <p class="card-text"><strong>Denmark, England and China</strong> each set new rules for AI in schools in one week, pulling in different directions.</p>
+        <a class="story-link" href="https://cphpost.dk/2026-11-25/news/round-up/denmarks-education-minister-says-primary-school-teaching-should-be-ai-free/" target="_blank">Source →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN STORIES -->
+  <div id="main" class="tab-panel">
+    <div class="section-label">Main stories</div>
+    <h2 class="section-heading">What happened,<br>and what it means</h2>
+    <p class="section-sub">Four stories, each with a takeaway for your campus.</p>
+
+    <!-- Story 1 -->
+    <div class="story-feature">
+      <div class="story-feature-body">
+        <div class="story-tag">🎓 Higher Ed · Nov 27–30</div>
+        <img src="https://rqkumunldqvmynqxibca.supabase.co/storage/v1/object/public/generated-images/5e6392cf-e4fc-43b0-b71d-a1fc6f2c5c36.jpeg" alt="A student at a kitchen table at night with financial aid paperwork and a laptop showing an error screen" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin:6px 0;background:var(--paper-warm);">
+        <div class="image-caption" style="font-style:italic;color:#808080;">Image source: Nano Banana 2</div>
+        <h3 class="story-headline">College Board’s CSS Profile goes dark after an AI-assisted hack, days before aid deadlines</h3>
+        <p class="story-body"><strong>The brief:</strong> The College Board said hackers using “sophisticated AI tools” reached its account-signup and CSS Profile systems, and it switched off the financial-aid form and new account creation with no restore date (<a href="https://www.insidehighered.com/news/quick-takes/2026/11/30/college-board-investigates-ai-hack" target="_blank">Inside Higher Ed, Nov 30</a>; <a href="https://www.chronicle.com/article/what-we-know-about-the-ai-hack-thats-disrupting-college-admissions-deadlines" target="_blank">Chronicle of Higher Education, Nov 30</a>). A spokesperson told NPR the incident “has the markings of being facilitated by ARTEX,” an open-source AI attack tool the FBI warned about this month.</p>
+        <p class="story-body"><strong>The details:</strong></p>
+        <ul class="story-details">
+          <li>More than 400,000 students a year use the CSS Profile; about 300 colleges use it to award more than $14 billion in nonfederal aid (<a href="https://www.latimes.com/california/story/2026-11-30/college-board-a-i-hack-college-admissions-financial-aid-deadlines" target="_blank">Los Angeles Times, Nov 30</a>).</li>
+          <li>Hackers reached basic account information for a “subset” of users and triggered some password resets. The College Board has not said whether uploaded tax or bank documents were exposed.</li>
+          <li>Many early-decision and early-action aid deadlines fell on December 1. The College Board asked colleges to be flexible; Rochester and Wake Forest told the Chronicle they would be.</li>
+          <li>ARTEX is an LLM-driven penetration-testing framework released in July 2026; Microsoft reported on November 25 that four state-backed groups now use it (<a href="https://i10x.ai/news/college-board-breach-css-profile-offline-aid-deadlines" target="_blank">i10x, Nov 29</a>; secondary source).</li>
+        </ul>
+        <a class="story-link" href="https://www.chronicle.com/article/what-we-know-about-the-ai-hack-thats-disrupting-college-admissions-deadlines" target="_blank">Read the full story →</a>
+      </div>
+      <div class="story-feature-aside">
+        <div class="aside-label">What this means for your campus</div>
+        <p class="aside-text">If you advise applicants or current aid recipients, send them to your aid office in writing now; one central vendor outage can stall a whole admissions cycle.</p>
+      </div>
+    </div>
+
+    <!-- Story 2 -->
+    <div class="story-feature">
+      <div class="story-feature-body">
+        <div class="story-tag">📊 Research · 🎓 Higher Ed · Nov 19–30</div>
+        <img src="https://rqkumunldqvmynqxibca.supabase.co/storage/v1/object/public/generated-images/dab2c0b6-433e-4a98-8b9a-82100017ba5a.jpeg" alt="A faculty member reviewing a marked-up manuscript at a desk in a dim office" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin:6px 0;background:var(--paper-warm);">
+        <div class="image-caption" style="font-style:italic;color:#808080;">Image source: Nano Banana 2</div>
+        <h3 class="story-headline">AI can now unmask anonymous peer reviewers from a single review</h3>
+        <p class="story-body"><strong>The brief:</strong> Researchers led by the University of Maryland report that, given one text and a short prompt, Claude Fable 5.2 named the reviewer of 55% of 15,136 ICML 2020 reviews whose authorship was never made public (<a href="https://arxiv.org/abs/2611.26216" target="_blank">Desai et al., arXiv, Nov 19, revised Nov 23</a>; <a href="https://www.chronicle.com/article/ai-could-be-a-big-problem-for-anonymous-peer-review" target="_blank">Chronicle of Higher Education, Nov 30</a>). No web search, candidate lists or writing samples were used.</p>
+        <p class="story-body"><strong>The details:</strong></p>
+        <ul class="story-details">
+          <li>The same model named the account behind 69% of comments from Reddit users with more than 500 posts in a year.</li>
+          <li>On reviews published after the models’ training data was collected, it named the reviewer of 78% of a subset of Nature-journal reviews.</li>
+          <li>Accuracy rises with how much of a person’s writing is public, and paraphrasing does not fully remove the risk, the authors write.</li>
+          <li>Co-authors include staff of Pangram Labs, which sells an AI-text detector. The preprint is not yet peer reviewed.</li>
+        </ul>
+        <div class="worth-noting"><strong>Worth noting:</strong> The ICML experiment was run by one co-author on private conference data under ethics approval, so outsiders can’t yet replicate it, and the authors promise a larger study in an update. Replication on another venue’s private reviews would show how general the 55% figure is.</div>
+        <a class="story-link" href="https://arxiv.org/abs/2611.26216" target="_blank">Read the preprint →</a>
+      </div>
+      <div class="story-feature-aside">
+        <div class="aside-label">What this means for your campus</div>
+        <p class="aside-text">Assume an editor or author with a frontier model could identify you from your review, and ask your journals what anonymity they now promise reviewers.</p>
+      </div>
+    </div>
+
+    <!-- Story 3 -->
+    <div class="story-feature">
+      <div class="story-feature-body">
+        <div class="story-tag">🎓 Higher Ed · 🛠️ Tools · California · Nov 24</div>
+        <img src="https://rqkumunldqvmynqxibca.supabase.co/storage/v1/object/public/generated-images/aadb4dd1-05f3-4579-9919-88a818551bee.jpeg" alt="An IT staff member and an instructor talking beside server racks in a campus server room" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin:6px 0;background:var(--paper-warm);">
+        <div class="image-caption" style="font-style:italic;color:#808080;">Image source: Nano Banana 2</div>
+        <h3 class="story-headline">California’s community colleges want to build their own AI rather than rent it</h3>
+        <p class="story-body"><strong>The brief:</strong> The California Community Colleges system is asking the state for $21 million next year to build an independent AI network that its proposal says would cost a “fraction of the cost of commercial solutions” (<a href="https://calmatters.org/education/higher-education/2026/11/california-colleges-ai/" target="_blank">CalMatters, Nov 24</a>; <a href="https://www.kqed.org/news/12111860/why-californias-universities-are-setting-up-their-own-ai-data-centers" target="_blank">KQED, Nov 28</a>). UC San Diego and Cal Poly San Luis Obispo already run models on their own campus hardware.</p>
+        <p class="story-body"><strong>The details:</strong></p>
+        <ul class="story-details">
+          <li>The plan adapts open-weight models such as Llama, Gemma, DeepSeek and Kimi rather than building models from scratch.</li>
+          <li>Stated reasons: lower cost, control of data, models that won’t change mid-experiment for researchers, and the ability to track power and water use.</li>
+          <li>The community college system has cooperation agreements with Google, Microsoft, Adobe and IBM but no systemwide paid AI contract; Cal State’s OpenAI contracts run through 2029 at roughly $56 million.</li>
+        </ul>
+        <a class="story-link" href="https://calmatters.org/education/higher-education/2026/11/california-colleges-ai/" target="_blank">Read the full story →</a>
+      </div>
+      <div class="story-feature-aside">
+        <div class="aside-label">What this means for your campus</div>
+        <p class="aside-text">Before your institution signs a multi-year AI license, ask whether a shared open-weight option has been priced as an alternative.</p>
+      </div>
+    </div>
+
+    <!-- Story 4 -->
+    <div class="story-feature">
+      <div class="story-feature-body">
+        <div class="story-tag">🌍 Global · ⚖️ Policy · 🏫 K-12 · Nov 25–30</div>
+        <img src="https://rqkumunldqvmynqxibca.supabase.co/storage/v1/object/public/generated-images/dc6e91a0-ba0c-49ad-85e4-b7eb07b5cce4.jpeg" alt="Young pupils writing by hand in notebooks in a bright classroom" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin:6px 0;background:var(--paper-warm);">
+        <div class="image-caption" style="font-style:italic;color:#808080;">Image source: Nano Banana 2</div>
+        <h3 class="story-headline">Denmark, England and China redraw the AI rules for schools in one week</h3>
+        <p class="story-body"><strong>The brief:</strong> Denmark recommended that school teaching through grade 6 be AI-free by default (Nov 25); England proposed AI and media literacy from Key Stage 1 plus a broader Computing GCSE (Nov 29–30); China told local authorities to assess students’ AI literacy (Nov 30). The students these rules shape will reach campus with very different habits.</p>
+        <p class="story-body"><strong>The details:</strong></p>
+        <ul class="story-details">
+          <li><strong>Denmark:</strong> pupils should learn to read, write and calculate without generative AI; use for schoolwork starts in grades 7–9, only when it supports learning. 44% of surveyed grade 6 and 8 pupils already use AI for assignments, and only 29% of principals report common school guidelines (<a href="https://cphpost.dk/2026-11-25/news/round-up/denmarks-education-minister-says-primary-school-teaching-should-be-ai-free/" target="_blank">Copenhagen Post, Nov 25</a>; <a href="https://www.dailynorthern.com/40262/danish-schools-urged-to-teach-without-generative-ai-by-default/" target="_blank">Daily Northern, Nov 25</a>).</li>
+          <li><strong>England:</strong> AI and media literacy runs from Key Stage 1 to 4 through English, computing and citizenship; “data and AI” is listed among proposed vocational GCSEs. The consultation opened Nov 30, with first teaching planned for September 2028 (<a href="https://www.edtechinnovationhub.com/news/englands-national-curriculum-overhaul-brings-ai-literacy-and-a-broader-computing-gcse-to-schools" target="_blank">EdTech Innovation Hub, Nov 30</a>; <a href="https://pivotnews.ai/education/england-s-dfe-proposes-ai-literacy-lessons-and-a-broader" target="_blank">Pivot News, Nov 30</a>).</li>
+          <li><strong>China:</strong> the Ministry of Education issued an AI literacy framework with tiered goals by school stage and told authorities to add it to education-quality and student evaluations, while urging performance-based assessment rather than new exams (<a href="https://english.news.cn/20261130/f93d826b629345e7bfc6760516342224/c.html" target="_blank">Xinhua, Nov 30</a>).</li>
+        </ul>
+        <a class="story-link" href="https://cphpost.dk/2026-11-25/news/round-up/denmarks-education-minister-says-primary-school-teaching-should-be-ai-free/" target="_blank">Read the Denmark story →</a>
+      </div>
+      <div class="story-feature-aside">
+        <div class="aside-label">What this means for your campus</div>
+        <p class="aside-text">Don’t assume a shared AI baseline in first-year courses; a short week-one diagnostic will tell you more than any national label.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESEARCH & PRACTICE -->
+  <div id="research" class="tab-panel">
+    <div class="section-label">Research &amp; practice</div>
+    <h2 class="section-heading">What the evidence says,<br>what colleagues are trying</h2>
+    <p class="section-sub">Two research items distilled to the takeaway, one implementation story, and two questions for your next department meeting.</p>
+    <div class="research-layout">
+      <div>
+        <h3 class="research-col-title">From the Research</h3>
+        <div class="research-item">
+          <div class="research-item-label">Survey · NBER working paper · Nov 2026</div>
+          <h4 class="research-item-title">Students say they don’t misuse AI, but believe their peers do</h4>
+          <p class="research-item-body"><strong>What was studied:</strong> Dartmouth’s Bruce Sacerdote and Mason Parris-Bacon surveyed Dartmouth undergraduates (1,201), incoming first-years (332) and a representative U.S. sample (1,003) between June and September (<a href="https://www.nber.org/system/files/working_papers/w36021/w36021.pdf" target="_blank">NBER Working Paper 36021</a>).</p>
+          <p class="research-item-body"><strong>What they found:</strong> 23% of U.S. students said they use AI to draft essays, but 54% said peers do; 8% admitted pasting AI text with little editing, against 50% for peers. For helpful uses, such as explaining concepts, self and peer rates matched closely. 52% would never trust AI with “anything that genuinely matters.” It is a working paper, not peer reviewed.</p>
+          <p class="research-item-body"><strong>What you could do with this:</strong> Students may overestimate how much classmates cheat; sharing real norms can take the force out of “everyone does it.”</p>
+          <a class="story-link" href="https://www.insidehighered.com/news/students/academics/2026/11/25/students-say-they-dont-use-ai-harmful-ways-peers-do" target="_blank">Source →</a>
+        </div>
+        <div class="research-item">
+          <div class="research-item-label">Randomized experiment · Cambridge · BJET · Nov 30</div>
+          <h4 class="research-item-title">An AI tutor kept students working, but a human teacher made hard math feel manageable</h4>
+          <p class="research-item-body"><strong>What was studied:</strong> Cambridge’s Megan Ennion randomly assigned 149 students aged 16–18 at one English sixth-form college to a human tutor, Khanmigo Lite, or a search engine with AI off, on math problems set above A-level (British Journal of Educational Technology; <a href="https://www.bbc.com/news/articles/c6pw47q19kngo" target="_blank">BBC, Nov 28</a>).</p>
+          <p class="research-item-body"><strong>What they found:</strong> AI users reported more effort, but the human-tutored group solved more problems and was far less stressed (5.8% stressed vs 19.2% with AI and 32% with search). Caveat: one session, one college, one human tutor.</p>
+          <p class="research-item-body"><strong>What you could do with this:</strong> Use AI tutors to keep students practicing, and point stuck students to office hours rather than the chatbot.</p>
+          <a class="story-link" href="https://www.cam.ac.uk/research/news/ai-tutor-kept-students-working-on-difficult-maths-but-real-teachers-made-it-feel-easier" target="_blank">Source →</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="research-col-title">How Others Are Doing It</h3>
+        <div class="research-item">
+          <div class="research-item-label">Caltech · Business Insider · Nov 24</div>
+          <h4 class="research-item-title">A Caltech math professor stops grading homework for accuracy</h4>
+          <p class="research-item-body"><strong>Who:</strong> Professor Ni, a Caltech faculty member for 17 years, teaching an introductory math class. Details are from search-result excerpts; the full article could not be opened from this session.</p>
+          <p class="research-item-body"><strong>What they did:</strong> Stopped grading homework on accuracy because he can’t tell whether a problem set was completed with AI; class instruction itself stayed entirely analog.</p>
+          <p class="research-item-body"><strong>What happened:</strong> A math major who took the course said leaving AI out “pushes the average student to learn properly,” while students who lean on AI get away with it until the exam.</p>
+          <p class="research-item-body"><strong>What you could borrow:</strong> Grade homework for completion and effort, and put the accuracy stakes on supervised work.</p>
+          <a class="story-link" href="https://www.businessinsider.com/ai-math-class-university-homework-caltech-careers-2026-11" target="_blank">Source →</a>
+        </div>
+        <h3 class="research-col-title spaced">Talk About It</h3>
+        <div class="research-item">
+          <div class="research-item-label">Tied to: the CSS Profile outage</div>
+          <p class="research-item-body">The CSS Profile outage hit days before binding deadlines. Which single vendors could stall our admissions, grading or aid cycle, and who on campus decides grace periods?</p>
+        </div>
+        <div class="research-item">
+          <div class="research-item-label">Tied to: AI unmasking reviewers</div>
+          <p class="research-item-body">AI can now identify anonymous reviewers from one text. Should our department keep promising anonymity in internal reviews, external tenure letters and student course evaluations?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK HITS & RADAR -->
+  <div id="radar" class="tab-panel">
+    <div class="section-label">Quick hits &amp; radar</div>
+    <h2 class="section-heading">Scan in a minute,<br>act this week</h2>
+    <p class="section-sub">Five more stories worth knowing, two things to watch, and three things to try.</p>
+    <div class="radar-layout">
+      <ul class="hits-list">
+        <li class="hit-item"><div class="hit-number">1</div><div class="hit-body">
+          <a href="https://www.latimes.com/california/story/2026-11-27/lausd-blocks-google-ai-search" target="_blank">Update on Google’s K-12 AI defaults from the Nov 10 issue: Los Angeles Unified blocks AI Overviews</a>
+          <p class="hit-desc">The district used a third-party filter to keep Google Search but remove the AI summaries Google said it couldn’t separate; officials call it possibly temporary.</p>
+          <span class="hit-tag">🏫 K-12 · Los Angeles Times · Nov 27</span></div></li>
+        <li class="hit-item"><div class="hit-number">2</div><div class="hit-body">
+          <a href="https://itweb.africa/article/rwanda-tests-ai-education-tool/kLgB17ezQr2M59N4" target="_blank">Claude-based tutor Chidi reaches 200,000 African learners</a>
+          <p class="hit-desc">About 22,900 used it in year one of the ALX–Anthropic–Rwanda partnership; no learning-outcome data yet.</p>
+          <span class="hit-tag">🌍 Global · ITWeb Africa · Nov 27</span></div></li>
+        <li class="hit-item"><div class="hit-number">3</div><div class="hit-body">
+          <a href="https://www.timeshighereducation.com/news/ai-use-ignored-australia-lauds-surging-success-rates" target="_blank">AI use “ignored” as Australia lauds record-low attrition</a>
+          <p class="hit-desc">Academics say cognitive offloading to chatbots, not better support, may explain rising pass rates.</p>
+          <span class="hit-tag">🌍 Australia · Times Higher Education · Nov 26</span></div></li>
+        <li class="hit-item"><div class="hit-number">4</div><div class="hit-body">
+          <a href="https://www.timeshighereducation.com/news/society-ai-scientists-outputs-less-novel-human-work" target="_blank">936 AI agents in 35 labs produce rigorous but “less novel” science</a>
+          <p class="hit-desc">A blind comparison scored agent work higher on rigor and reproducibility than human arXiv preprints, but lower on novelty and significance.</p>
+          <span class="hit-tag">📊 Research · Times Higher Education · Nov 26</span></div></li>
+        <li class="hit-item"><div class="hit-number">5</div><div class="hit-body">
+          <a href="https://journals.ed.ac.uk/script-ed/article/view/12305" target="_blank">“Suspicion Is Not Proof”</a>
+          <p class="hit-desc">A SCRIPTed law-journal article argues integrity processes should verify authorship and competence rather than try to “detect the undetectable.”</p>
+          <span class="hit-tag">⚖️ Integrity · SCRIPTed · Nov 30</span></div></li>
+      </ul>
+      <div class="radar-sidebar">
+        <div class="radar-card">
+          <div class="radar-card-title">On My Radar</div>
+          <div class="timeline-item"><div class="timeline-dot"></div><div>
+            <div class="timeline-date">No date set</div>
+            <div class="timeline-text"><a href="https://www.insidehighered.com/news/quick-takes/2026/11/30/college-board-investigates-ai-hack" target="_blank">CSS Profile restoration</a>. No restore date as of Nov 30. News test: whether the College Board confirms if uploaded financial documents were exposed.</div>
+          </div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><div>
+            <div class="timeline-date">Dec 14, 2026 · 13:00–15:00 CET</div>
+            <div class="timeline-text"><a href="https://thedailyscout.com/s/cT6Wepe7l54" target="_blank">UNESCO “Education Beyond 2030” consultation on AI</a>, with Finland and the OECD listed as champions (per a news summary of UNESCO’s schedule). News test: whether it produces recommendations for higher education, not just schools.</div>
+          </div></div>
+        </div>
+        <div class="try-card">
+          <div class="try-card-title">Try This Week</div>
+          <ol>
+            <li>Ask your aid office what CSS Profile grace period it’s offering, then forward it to advisees.</li>
+            <li>Check whether your journal or grant panel bars pasting anonymous submissions into AI tools.</li>
+            <li>Show students the 23% vs 54% gap; ask what normal AI use looks like in your course.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  AI in Education Weekly · Week of November 24–30, 2026 (ET) · For university faculty and staff<br>
+  Researched Nov 24–30, 2026 with the AIBMM “Search the Web (Grounded)” tool and primary sources · Publication dates as reported by each source
+</footer>
+
+<script>
+function openTab(evt, tabId) {
+  document.querySelectorAll('.tab-panel').forEach(p => { p.classList.remove('active'); p.style.display = 'none'; });
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById(tabId);
+  panel.style.display = 'block';
+  panel.offsetHeight;
+  panel.classList.add('active');
+  evt.currentTarget.classList.add('active');
+}
+document.querySelectorAll('.tab-panel').forEach(p => { if (!p.classList.contains('active')) p.style.display = 'none'; });
+</script>
+</body>
+</html>
