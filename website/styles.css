@@ -1953,10 +1953,10 @@ a.news-card:focus-visible .card-title {
   column-gap: 28px;
 }
 
-/* Four recent visits sit beside the map. The rest flow across the full width. */
+/* Five recent visits sit beside the map. The rest flow across the full width. */
 .tour-map-wrap {
   grid-column: span 2;
-  grid-row: span 4;
+  grid-row: span 5;
   display: grid;
   align-items: center;
   margin-bottom: 8px;
