@@ -271,6 +271,7 @@ Use these exact keywords as shorthand in future Codex sessions:
   - Remove the reader-facing masthead note beginning “A note on images” about generated images not embedding because the image host was unreachable. This is an internal production detail; preserve image links, image credits, article content, and uncertainty labels.
   - Update the newsletter landing pages (`AI In Education Newsletter/AIinEducationPage.html` and `website/ai-in-education-newsletter/index.html`) so the new issue is latest, previous issues are archived, and footer links list newest first.
   - Validate before reporting ready: expected source and website files exist; MP4s are under GitHub's normal 100 MB file limit; source issue uses local MP4 paths; website issue uses raw GitHub MP4 paths; archived issue video paths point to archive locations; new issue has no `window.scrollTo`; landing-page links point to the new current issue and archived previous issue.
+  - Run `python3 add_analytics.py` after preparing the public newsletter HTML. Confirm both public issue copies reference ../../assets/analytics.js once. Keep editorial copies free of tracking.
   - Report a concise ready-to-preview summary and stop. Do not commit or push during `NEWSLETTER_PREP`.
 
 - `NEWSLETTER_PUBLISH`
@@ -286,6 +287,8 @@ Use these exact keywords as shorthand in future Codex sessions:
   - Report commit hashes, live verification results, and any workflow failures. Note that the `main` GitHub Actions workflow may fail while `gh-pages` Pages deployment still succeeds; live site verification should prioritize the successful `gh-pages` deployment.
 
 ## Known Rules for This Repo
+
+- GA4 uses the shared `website/assets/analytics.js` and `assets/analytics.js` mirrors on the production domain. Run `python3 add_analytics.py` after adding public pages. The research generator includes this loader directly. Skip the Projects redirect and avoid duplicate tracking through Tag Manager.
 
 - Preserve the student-centered voice and purpose of the site.
 - Preserve the importance of research explanation, not just publication listing.

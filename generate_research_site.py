@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import paper_reorg
+from add_analytics import analytics_tag
 from subcategory_site_copy import SUBCATEGORY_SITE_COPY
 
 
@@ -852,6 +853,7 @@ def category_page(
     return f"""<!doctype html>
 <html lang="en">
   <head>
+    {analytics_tag(1)}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{escape(category)} | Research Projects</title>
@@ -922,6 +924,7 @@ def subcategory_page(
     return f"""<!doctype html>
 <html lang="en">
   <head>
+    {analytics_tag(2)}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{escape(subcategory)} | {escape(category)}</title>
@@ -991,6 +994,7 @@ def update_research_index() -> None:
     html_text = f"""<!doctype html>
 <html lang="en">
   <head>
+    {analytics_tag(0)}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Research Projects | Sidaard Gunasekaran Research Group</title>
