@@ -618,6 +618,7 @@ def nav(prefix: str, active: str = "research") -> str:
         ("Alumni", f"{prefix}alumni.html", "alumni"),
         ("Publications", f"{prefix}publications.html", "publications"),
         ("Teaching", f"{prefix}teaching.html", "teaching"),
+        ("Workshops", f"{prefix}crescendo-workshops.html", "workshops"),
         ("Facilities", f"{prefix}facilities.html", "facilities"),
         ("News", f"{prefix}news.html", "news"),
         ("Community", f"{prefix}community.html", "community"),
@@ -857,7 +858,7 @@ def category_page(
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{escape(category)} | Research Projects</title>
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../styles.css?v=workshops-1" />
   </head>
   <body class="research-page">
     {nav("../")}
@@ -928,7 +929,7 @@ def subcategory_page(
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{escape(subcategory)} | {escape(category)}</title>
-    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../../styles.css?v=workshops-1" />
   </head>
   <body class="research-page">
     {nav("../../")}
@@ -998,7 +999,7 @@ def update_research_index() -> None:
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Research Projects | Sidaard Gunasekaran Research Group</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=workshops-1" />
   </head>
   <body class="research-page">
     {nav("")}
