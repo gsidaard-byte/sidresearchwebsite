@@ -199,6 +199,21 @@
     .footer-grid { grid-template-columns: 1fr; gap: 32px; }
     section { padding: 56px 0; }
   }
+
+  #special-editions { background: var(--paper-warm); padding: 48px 0 0; }
+  #special-editions + #archive { padding-top: 48px; }
+  .annual-review { display: flex; align-items: center; gap: 28px; background: #0c131e; color: var(--paper); text-decoration: none; padding-right: 30px; border-radius: 4px; overflow: hidden; }
+  .annual-review img { width: 23%; align-self: stretch; object-fit: cover; min-height: 150px; }
+  .annual-review span { font: 500 .76rem 'DM Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #ff9d72; }
+  .annual-review h3 { margin-top: 6px; font: 700 clamp(1.4rem,2.2vw,2rem)/1.2 'Playfair Display', serif; text-wrap: balance; }
+  .annual-review strong { color: #ff9d72; white-space: nowrap; margin-left: auto; }
+  .annual-review:is(:hover,:focus-visible) strong { text-decoration: underline; text-underline-offset: 5px; }
+  @media (max-width: 800px) {
+    .annual-review { display: block; padding: 0 0 24px; }
+    .annual-review img { width: 100%; height: 40vw; object-position: center 65%; }
+    .annual-review div { margin: 20px 22px 12px; }
+    .annual-review strong { margin-left: 22px; }
+  }
 </style>
 </head>
 <body>
@@ -224,6 +239,20 @@
 
   </div>
 </header>
+
+<section id="special-editions" aria-labelledby="editions-heading">
+  <div class="shell">
+    <h2 class="section-label" id="editions-heading">Special Editions</h2>
+    <a class="annual-review" href="2026-year-in-review/index.html">
+      <img src="2026-year-in-review/classroom.avif" alt="" loading="lazy">
+      <div>
+        <span>2026 Year in Review</span>
+        <h3>What Happened with AI in Higher Ed in 2026?</h3>
+      </div>
+      <strong>Explore the review →</strong>
+    </a>
+  </div>
+</section>
 
 <!-- ============ ARCHIVE ============ -->
 <section id="archive" class="archive-section">
