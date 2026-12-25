@@ -201,6 +201,24 @@
     .footer-grid { grid-template-columns: 1fr; gap: 32px; }
     section { padding: 56px 0; }
   }
+
+  #year-in-review { background: #0c131e; color: var(--paper); padding: 0; border-top: 1px solid #374050; }
+  #year-in-review .shell { position: relative; isolation: isolate; }
+  .review-scene { position: absolute; z-index: -1; right: 0; top: 0; width: 62%; height: 100%; object-fit: cover; mask-image: linear-gradient(90deg, transparent, black 41%, black 87%, transparent); }
+  .review-copy { width: 52%; padding: 58px 0; }
+  .review-label { color: #ff9d72; font: 500 .78rem/1.6 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .13em; }
+  #review-heading { font: 700 clamp(2rem, 3.8vw, 3.25rem)/1.09 'Playfair Display', serif; letter-spacing: -.025em; margin: 18px 0; text-wrap: balance; }
+  .review-intro { font-size: 1.08rem; color: #e5e3df; max-width: 46ch; }
+  .review-stats { display: flex; list-style: none; gap: clamp(16px, 3vw, 44px); margin: 24px 0 30px; font-size: .88rem; color: #ccd4dc; }
+  .review-stats strong { display: block; font: 700 2rem/1.3 'Playfair Display', serif; color: #ff9d72; }
+  #year-in-review .btn { background: #ff9d72; border-color: #ff9d72; color: var(--ink-deep); letter-spacing: .06em; }
+  #year-in-review .btn:is(:hover,:focus-visible) { background: var(--paper); border-color: var(--paper); }
+  @media (max-width: 800px) {
+    .review-scene { width: 100%; height: 52vw; mask-image: linear-gradient(black 58%, transparent); }
+    .review-copy { width: 100%; padding: 48vw 0 42px; }
+    .review-stats { gap: 12px; justify-content: space-between; max-width: 380px; font-size: .8rem; }
+    #year-in-review .btn { white-space: normal; padding-inline: 14px; text-align: center; }
+  }
 </style>
 </head>
 <body>
@@ -209,6 +227,7 @@
 <div class="util-bar">
   <div class="util-bar-inner">
     <span>A weekly briefing</span>
+    <a href="#year-in-review">2026 Year in Review ↓</a>
   </div>
 </div>
 
@@ -287,6 +306,23 @@
 
   </div>
 </header>
+
+<section id="year-in-review" aria-labelledby="review-heading">
+  <div class="shell">
+    <img class="review-scene" src="2026-year-in-review/classroom.avif" alt="" loading="lazy">
+    <div class="review-copy">
+      <p class="review-label">Special Edition · 2026 Year in Review</p>
+      <h2 id="review-heading">What Happened with AI in Higher Ed in 2026?</h2>
+      <p class="review-intro">Two students turned in the same homework. Both could use AI. How could their professor tell who understood it?</p>
+      <ul class="review-stats" aria-label="The year in numbers">
+        <li><strong>31</strong> weekly issues</li>
+        <li><strong>442</strong> articles and posts</li>
+        <li><strong>6</strong> themes</li>
+      </ul>
+      <a class="btn" href="2026-year-in-review/index.html">Explore the year in review →</a>
+    </div>
+  </div>
+</section>
 
 <!-- ============ ABOUT / WHAT YOU'LL GET ============ -->
 <section id="about">
@@ -450,6 +486,7 @@
           <li><a href="Current Page/AI_Education_Weekly_2026-12-22.html">Issue 31 · Latest</a></li>
           <li><a href="Archive/AI_Education_Weekly_2026-12-08.html">Issue 30</a></li>
           <li><a href="Archive/AI_Education_Weekly_2026-11-30.html">Issue 29</a></li>
+          <li><a href="2026-year-in-review/index.html">2026 Year in Review</a></li>
           <li><a href="archive.html">Full issue archive</a></li>
           <li><a href="#about">What's in each issue</a></li>
         </ul>
